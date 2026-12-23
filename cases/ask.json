@@ -1,0 +1,74 @@
+[
+  {
+    "name": "first: whoever has no mark gets the feed whole",
+    "table": { "name": "k3fa", "starts": ["9x2m"], "number": 4811 },
+    "was": [[{ "kind": "list", "id": "list", "number": 7, "by": "owner", "value": { "open": ["Milk"] } }]],
+    "after": 1200,
+    "marks": { "list": null },
+    "query": "feed=list",
+    "answer": {
+      "mark": "k3fa-9x2m-4812",
+      "news": [{ "feed": "list", "whole": "first", "things": [{ "kind": "list", "id": "list", "version": "9x2m.7", "by": "owner", "ago": 1200, "value": { "open": ["Milk"] } }] }]
+    }
+  },
+  {
+    "name": "nothing new",
+    "table": { "name": "k3fa", "starts": ["9x2m"], "number": 4811 },
+    "was": [[{ "kind": "list", "id": "list", "number": 7, "by": "owner", "value": { "open": ["Milk"] } }]],
+    "after": 1200,
+    "marks": { "list": "k3fa-9x2m-4812" },
+    "query": "feed=list@k3fa-9x2m-4812",
+    "answer": { "mark": "k3fa-9x2m-4812", "news": [] }
+  },
+  {
+    "name": "news: only what has another version than up to the mark",
+    "table": { "name": "k3fa", "starts": ["9x2m"], "number": 4810 },
+    "was": [
+      [{ "kind": "list", "id": "list", "number": 7, "by": "owner", "value": { "open": ["Milk"] } }, { "kind": "hours", "id": "hours", "tag": "a1", "by": "owner", "value": null }],
+      [{ "kind": "list", "id": "list", "number": 8, "by": "clock", "value": { "open": ["Milk", "Bread"] } }, { "kind": "hours", "id": "hours", "tag": "a1", "by": "clock", "value": null }]
+    ],
+    "after": 40,
+    "marks": { "list": "k3fa-9x2m-4812" },
+    "query": "feed=list@k3fa-9x2m-4812",
+    "answer": {
+      "mark": "k3fa-9x2m-4813",
+      "news": [{ "feed": "list", "things": [{ "kind": "list", "id": "list", "version": "9x2m.8", "by": "clock", "ago": 40, "value": { "open": ["Milk", "Bread"] } }] }]
+    }
+  },
+  {
+    "name": "a mark from before the last start still counts where the table was kept; the number of a thing is another then",
+    "table": { "name": "k3fa", "starts": ["7c1p", "9x2m"], "number": 4812 },
+    "was": [[{ "kind": "list", "id": "list", "number": 7, "by": "unknown", "value": { "open": ["Milk"] } }]],
+    "after": 0,
+    "marks": { "list": "k3fa-7c1p-4812" },
+    "query": "feed=list@k3fa-7c1p-4812",
+    "answer": {
+      "mark": "k3fa-9x2m-4813",
+      "news": [{ "feed": "list", "things": [{ "kind": "list", "id": "list", "version": "9x2m.7", "by": "unknown", "ago": 0, "value": { "open": ["Milk"] } }] }]
+    }
+  },
+  {
+    "name": "expired: the mark is of a table that is no more",
+    "table": { "name": "q8we", "starts": ["2h5t"], "number": 0 },
+    "was": [[{ "kind": "list", "id": "list", "number": 7, "by": "unknown", "value": { "open": ["Milk"] } }]],
+    "after": 0,
+    "marks": { "list": "k3fa-9x2m-4812" },
+    "query": "feed=list@k3fa-9x2m-4812",
+    "answer": {
+      "mark": "q8we-2h5t-1",
+      "news": [{ "feed": "list", "whole": "expired", "things": [{ "kind": "list", "id": "list", "version": "2h5t.7", "by": "unknown", "ago": 0, "value": { "open": ["Milk"] } }] }]
+    }
+  },
+  {
+    "name": "restored: the server was set back, and the start of the mark is forgotten",
+    "table": { "name": "k3fa", "starts": ["7c1p", "5r8s"], "number": 4700 },
+    "was": [[{ "kind": "list", "id": "list", "number": 3, "by": "unknown", "value": { "open": [] } }]],
+    "after": 0,
+    "marks": { "list": "k3fa-9x2m-4812" },
+    "query": "feed=list@k3fa-9x2m-4812",
+    "answer": {
+      "mark": "k3fa-5r8s-4701",
+      "news": [{ "feed": "list", "whole": "restored", "things": [{ "kind": "list", "id": "list", "version": "5r8s.3", "by": "unknown", "ago": 0, "value": { "open": [] } }] }]
+    }
+  }
+]

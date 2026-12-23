@@ -1,0 +1,42 @@
+[
+  {
+    "name": "what was missed at once, a sign of life after a second and then every 50, and news as they happen",
+    "table": { "name": "k3fa", "starts": ["9x2m"], "number": 4810 },
+    "was": [
+      [{ "kind": "list", "id": "list", "number": 7, "by": "owner", "value": { "open": ["Milk"] } }],
+      [{ "kind": "list", "id": "list", "number": 8, "by": "owner", "value": { "open": ["Milk", "Bread"] } }]
+    ],
+    "marks": { "list": "k3fa-9x2m-4811" },
+    "query": "feed=list@k3fa-9x2m-4811&hold",
+    "line": [
+      { "told": { "mark": "k3fa-9x2m-4812", "news": [{ "feed": "list", "things": [{ "kind": "list", "id": "list", "version": "9x2m.8", "by": "owner", "ago": 0, "value": { "open": ["Milk", "Bread"] } }] }] } },
+      { "after": 1000, "told": ":" },
+      { "after": 50000, "told": ":" },
+      { "after": 300, "is": [{ "kind": "list", "id": "list", "number": 9, "by": "clock", "value": { "open": ["Bread"] } }],
+        "told": { "mark": "k3fa-9x2m-4813", "news": [{ "feed": "list", "things": [{ "kind": "list", "id": "list", "version": "9x2m.9", "by": "clock", "ago": 0, "value": { "open": ["Bread"] } }] }] } },
+      { "after": 50000, "told": ":" }
+    ]
+  },
+  {
+    "name": "nothing was missed: the mark comes all the same",
+    "table": { "name": "k3fa", "starts": ["9x2m"], "number": 4811 },
+    "was": [[{ "kind": "list", "id": "list", "number": 7, "by": "owner", "value": { "open": ["Milk"] } }]],
+    "marks": { "list": "k3fa-9x2m-4812" },
+    "query": "feed=list@k3fa-9x2m-4812&hold",
+    "line": [
+      { "told": { "mark": "k3fa-9x2m-4812", "news": [] } },
+      { "after": 1000, "told": ":" }
+    ]
+  },
+  {
+    "name": "without a mark the first message is all there is",
+    "table": { "name": "k3fa", "starts": ["9x2m"], "number": 4811 },
+    "was": [[{ "kind": "list", "id": "list", "number": 7, "by": "owner", "value": { "open": ["Milk\nand \u201cBread\u201d"] } }]],
+    "marks": { "list": null },
+    "query": "feed=list&hold",
+    "line": [
+      { "told": { "mark": "k3fa-9x2m-4812", "news": [{ "feed": "list", "whole": "first", "things": [{ "kind": "list", "id": "list", "version": "9x2m.7", "by": "owner", "ago": 0, "value": { "open": ["Milk\nand \u201cBread\u201d"] } }] }] } },
+      { "after": 1000, "told": ":" }
+    ]
+  }
+]
