@@ -1,0 +1,239 @@
+{
+  "about": "merge(base, mine, theirs, later): two hands that touched different lines or different words. Both stand, nothing is put aside, and it does not matter who was later.",
+  "cases": [
+    {
+      "name": "two paragraphs",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap slowly until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap slowly until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two paragraphs, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap slowly until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap slowly until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two items next to each other",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait two minutes.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Wait two minutes.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two items next to each other, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait two minutes.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Wait two minutes.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two words of one paragraph",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>First open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar, not more.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>First open the black tap until the needle is at 1.5 bar, not more.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two words of one paragraph, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>First open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar, not more.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>First open the black tap until the needle is at 1.5 bar, not more.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a card at the end, writing above",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n\n<details class=\"card\" id=\"k3v9qa\">\n  <summary>How far?</summary>\n  <p>To 1.5 bar.</p>\n</details>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n\n<details class=\"card\" id=\"k3v9qa\">\n  <summary>How far?</summary>\n  <p>To 1.5 bar.</p>\n</details>\n",
+      "aside": []
+    },
+    {
+      "name": "a card at the end, writing above, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n\n<details class=\"card\" id=\"k3v9qa\">\n  <summary>How far?</summary>\n  <p>To 1.5 bar.</p>\n</details>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset by hand.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n\n<details class=\"card\" id=\"k3v9qa\">\n  <summary>How far?</summary>\n  <p>To 1.5 bar.</p>\n</details>\n",
+      "aside": []
+    },
+    {
+      "name": "an item taken out, its neighbour changed",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "an item taken out, its neighbour changed, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it firmly.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a word made bold, another one changed",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>black</strong> tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the pointer is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>black</strong> tap until the pointer is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a word made bold, another one changed, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>black</strong> tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the pointer is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>black</strong> tap until the pointer is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "the same change on both",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "the same change on both, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two words side by side",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black valve until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red valve until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "two words side by side, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black valve until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red valve until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a word made bold and changed",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>black</strong> tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>red</strong> tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a word made bold and changed, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>black</strong> tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the red tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the <strong>red</strong> tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a formula and the words beside it",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.6$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look closely at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look closely at $p = 1.6$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a formula and the words beside it, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.6$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look closely at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look closely at $p = 1.6$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "a paragraph moved, a word of it changed",
+      "base": "one a\n\ntwo b\n\nthree c\n\nfour d\n",
+      "mine": "two b\n\nthree c\n\none a\n\nfour d\n",
+      "theirs": "one a, really\n\ntwo b\n\nthree c\n\nfour d\n",
+      "later": "mine",
+      "text": "two b\n\nthree c\n\none a, really\n\nfour d\n",
+      "aside": []
+    },
+    {
+      "name": "a paragraph moved, a word of it changed, the other one later",
+      "base": "one a\n\ntwo b\n\nthree c\n\nfour d\n",
+      "mine": "two b\n\nthree c\n\none a\n\nfour d\n",
+      "theirs": "one a, really\n\ntwo b\n\nthree c\n\nfour d\n",
+      "later": "theirs",
+      "text": "two b\n\nthree c\n\none a, really\n\nfour d\n",
+      "aside": []
+    },
+    {
+      "name": "both took words out, one of them more",
+      "base": "one two three four five six seven\n",
+      "mine": "one two three six seven\n",
+      "theirs": "one two seven\n",
+      "later": "mine",
+      "text": "one two seven\n",
+      "aside": []
+    },
+    {
+      "name": "both took words out, one of them more, the other one later",
+      "base": "one two three four five six seven\n",
+      "mine": "one two three six seven\n",
+      "theirs": "one two seven\n",
+      "later": "theirs",
+      "text": "one two seven\n",
+      "aside": []
+    },
+    {
+      "name": "an item taken out by both, and one more by one",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "mine",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    },
+    {
+      "name": "an item taken out by both, and one more by one, the other one later",
+      "base": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Wait a minute.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "mine": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Close it again.</li>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "theirs": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "later": "theirs",
+      "text": "<h1>Boiler</h1>\n<p class=\"lede\">How it is reset.</p>\n\n<p>Open the black tap until the needle is at 1.5 bar.</p>\n\n<ul>\n  <li>Look at $p = 1.5$ again.</li>\n</ul>\n",
+      "aside": []
+    }
+  ]
+}

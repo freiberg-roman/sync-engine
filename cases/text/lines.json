@@ -1,0 +1,190 @@
+{
+  "about": "lines(from, to) = edits, stamp(from) = stamp, apply(from, edits, stamp) = to. An edit is [first line, lines taken out, lines put in], counted from 0 in the old text; lines are what stands between two \"\\n\". stamp: length and FNV-1a (32 bits, over UTF-16 units), both in base 36.",
+  "cases": [
+    {
+      "name": "nothing",
+      "from": "one\ntwo\n",
+      "to": "one\ntwo\n",
+      "edits": [],
+      "stamp": "8-bh14hj"
+    },
+    {
+      "name": "a line changed",
+      "from": "one\ntwo\nthree\n",
+      "to": "one\n2\nthree\n",
+      "edits": [
+        [
+          1,
+          1,
+          [
+            "2"
+          ]
+        ]
+      ],
+      "stamp": "e-1wvvd4d"
+    },
+    {
+      "name": "a line added at the end",
+      "from": "one\n",
+      "to": "one\ntwo\n",
+      "edits": [
+        [
+          1,
+          0,
+          [
+            "two"
+          ]
+        ]
+      ],
+      "stamp": "4-1uqtojj"
+    },
+    {
+      "name": "a paragraph added, told as far down as it goes",
+      "from": "one\n\nthree\n",
+      "to": "one\n\ntwo\n\nthree\n",
+      "edits": [
+        [
+          2,
+          0,
+          [
+            "two",
+            ""
+          ]
+        ]
+      ],
+      "stamp": "b-jwkxl1"
+    },
+    {
+      "name": "a line changed and a paragraph added under it: two places, not one",
+      "from": "a\n\nc\n",
+      "to": "A\n\nb\n\nc\n",
+      "edits": [
+        [
+          0,
+          1,
+          [
+            "A"
+          ]
+        ],
+        [
+          2,
+          0,
+          [
+            "b",
+            ""
+          ]
+        ]
+      ],
+      "stamp": "5-l1gash"
+    },
+    {
+      "name": "a line taken out",
+      "from": "one\ntwo\nthree",
+      "to": "one\nthree",
+      "edits": [
+        [
+          1,
+          1,
+          []
+        ]
+      ],
+      "stamp": "d-gp1fzp"
+    },
+    {
+      "name": "two places",
+      "from": "a\nb\nc\nd\ne",
+      "to": "A\nb\nc\nd\nE\nf",
+      "edits": [
+        [
+          0,
+          1,
+          [
+            "A"
+          ]
+        ],
+        [
+          4,
+          1,
+          [
+            "E",
+            "f"
+          ]
+        ]
+      ],
+      "stamp": "9-fnfvj8"
+    },
+    {
+      "name": "the last line end taken away",
+      "from": "one\n",
+      "to": "one",
+      "edits": [
+        [
+          1,
+          1,
+          []
+        ]
+      ],
+      "stamp": "4-1uqtojj"
+    },
+    {
+      "name": "from nothing",
+      "from": "",
+      "to": "one\n",
+      "edits": [
+        [
+          0,
+          0,
+          [
+            "one"
+          ]
+        ]
+      ],
+      "stamp": "0-ztntfp"
+    },
+    {
+      "name": "to nothing",
+      "from": "one\ntwo",
+      "to": "",
+      "edits": [
+        [
+          0,
+          2,
+          [
+            ""
+          ]
+        ]
+      ],
+      "stamp": "7-21o7ev"
+    },
+    {
+      "name": "line ends of two signs",
+      "from": "one\r\ntwo\r\n",
+      "to": "one\r\n2\r\n",
+      "edits": [
+        [
+          1,
+          1,
+          [
+            "2\r"
+          ]
+        ]
+      ],
+      "stamp": "a-smx2ft"
+    },
+    {
+      "name": "signs beyond the first plane",
+      "from": "a 🔧 b\n",
+      "to": "a 🔩 b\n",
+      "edits": [
+        [
+          0,
+          1,
+          [
+            "a 🔩 b"
+          ]
+        ]
+      ],
+      "stamp": "7-1nv0qq8"
+    }
+  ]
+}
