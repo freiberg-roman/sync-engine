@@ -31,6 +31,8 @@ impl App for Toy {
         }
         let text = |item: &Value, key: &str| item[key].as_str().unwrap().to_string();
         let items = self.0.lock().unwrap().clone();
+        // Reading takes its time, and what it has read may be old by then.
+        tokio::task::yield_now().await;
         if items.is_empty() {
             return Err("the disk is gone".into());
         }
@@ -153,17 +155,26 @@ async fn a_bell_without_a_change_tells_nothing_and_several_changes_are_told_once
     }
     assert_eq!(read(line.next().await)["news"][0]["things"][0]["value"], 5);
     assert!(is_quiet(&mut line).await);
+    engine.ring();
+    assert!(is_quiet(&mut line).await, "that was told");
 }
 
 #[tokio::test(start_paused = true)]
 async fn what_changes_while_a_line_is_taken_is_not_missed() {
     let (engine, toy) = one(1);
-    let mut line = Box::pin(engine.hold(&toy, "feed=list&hold", || true, drop).await.unwrap());
-    // Nobody has read the first message yet.
-    toy.is(&[Toy::list(2)]);
-    engine.ring();
+    let changes = |number| {
+        toy.is(&[Toy::list(number)]);
+        engine.ring();
+    };
+    // While it is looked for the first message what there is, and when nobody has read that one yet.
+    let (line, ()) = tokio::join!(engine.hold(&toy, "feed=list&hold", || true, drop), async { changes(2) });
+    let mut line = Box::pin(line.unwrap());
     assert_eq!(read(line.next().await)["news"][0]["things"][0]["value"], 1);
     assert_eq!(read(line.next().await)["news"][0]["things"][0]["value"], 2);
+    let mut line = Box::pin(engine.hold(&toy, "feed=list&hold", || true, drop).await.unwrap());
+    changes(3);
+    assert_eq!(read(line.next().await)["news"][0]["things"][0]["value"], 2);
+    assert_eq!(read(line.next().await)["news"][0]["things"][0]["value"], 3);
 }
 
 #[tokio::test(start_paused = true)]

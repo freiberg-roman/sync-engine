@@ -334,6 +334,7 @@ test("what the page could not take in is not known: it comes again", async () =>
   last().tell("t-s-4");
   await settle();
   assert.deepEqual(reported, ["a fault"], "and whoever looks for it finds it");
+  assert.ok(taken[0]!.dropped, "the server would hold it on for nobody");
   fails = false;
   await pass(1);
   assert.equal(taken.length, 2);

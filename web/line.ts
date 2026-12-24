@@ -121,6 +121,8 @@ export function line<T>(app: {
     if (!away) poor = POOR;
     // Taken, and then nothing more or not in time.
     else if (times === 1 || (times < 1 && (!failure || mine.signal.aborted))) poor++;
+    // It may have ended here and not on the wire: with a message that could not be taken in.
+    mine.abort();
     next = setTimeout(take, poor >= POOR ? LATER : AGAIN[Math.min(lost++, AGAIN.length - 1)]);
     answer(false);
   }
