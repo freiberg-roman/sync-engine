@@ -5,8 +5,8 @@ What several devices of one app need so that a thing done on one is on the other
 | Folder | What it is |
 | --- | --- |
 | `rust/` | The server's half, the crate `engine`: marks and versions, what is new since a mark, and the line that tells it. No web framework and no database |
-| `web/` | The page's half, TypeScript as it is, without a build or a dependency: asking, reading a line, and holding one for as long as the page is looked at |
-| `cases/` | The messages word for word. The tests of both halves read them |
+| `web/` | The page's half, TypeScript as it is, without a build or a dependency: asking, reading a line, and holding one for as long as the page is looked at. By itself in `text.ts`: making one text of two that were changed at the same time |
+| `cases/` | The messages word for word; the tests of both halves read them. In `text/`, texts that two hands changed and what becomes of them |
 
 ## The words
 
@@ -76,6 +76,6 @@ node --test web/*.test.ts
 
 ## Not built yet
 
-- Sending changes: `POST /sync`, the queue on the device, and what happens when two hands meet on one thing.
+- Sending changes: `POST /sync`, the queue on the device, and what happens when two hands meet on one thing. For a text there is `web/text.ts`; nothing here calls it yet.
 - Things that go from a feed (`gone`), `within` for truths that others write past the app, and a table that is kept over a start.
 - `GET /sync/about` and `/sync/link`: another app as one more follower.
