@@ -90,8 +90,9 @@ export function line<T>(app: {
     let failure: unknown = null;
     try {
       await app.truth.hold(marks, (news) => {
-        if (hung !== mine) return;
         heard();
+        // Either callback may end this line and start another.
+        if (hung !== mine) return;
         try {
           app.heard(news);
         } catch (error) {
@@ -99,6 +100,7 @@ export function line<T>(app: {
           reportError(error);
           throw error;
         }
+        if (hung !== mine) return;
         marks = Object.fromEntries(app.feeds.map((feed) => [feed, news.mark]));
         told = true;
         answer(true);
@@ -130,6 +132,7 @@ export function line<T>(app: {
   function end() {
     wanted = false;
     marks = none();
+    lost = poor = 0;
     drop();
   }
 

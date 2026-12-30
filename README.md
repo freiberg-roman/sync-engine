@@ -74,8 +74,6 @@ cargo test --manifest-path rust/Cargo.toml
 node --test web/*.test.ts
 ```
 
-## Not built yet
+## Scope
 
-- Sending changes: `POST /sync`, the queue on the device, and what happens when two hands meet on one thing. For a text there is `web/text.ts`; nothing here calls it yet.
-- Things that go from a feed (`gone`), `within` for truths that others write past the app, and a table that is kept over a start.
-- `GET /sync/about` and `/sync/link`: another app as one more follower.
+The engine delivers updates, not writes. The app owns its write queue and conflict handling. Model a list as one versioned value if removals matter: a feed does not report deleted items. Marks are in memory, so a restart sends a full snapshot.
